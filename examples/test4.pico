@@ -1,0 +1,15 @@
+PROGRAM test4;
+VAR
+  num : INTEGER;
+  pi : REAL;
+  condition : BOOLEAN;
+BEGIN
+  num := 42;
+  pi := 3.14159;
+  condition := num = 42;
+  IF condition AND (pi > 3.0) THEN
+    WRITELN(num);
+  WHILE condition DO
+    condition := FALSE;
+END.
+

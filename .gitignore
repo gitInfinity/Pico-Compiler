@@ -1,0 +1,27 @@
+# Build directories
+obj/
+bin/
+build/
+*.o
+*.exe
+
+# Compiled binaries
+pico_compiler
+pico_compiler.exe
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+

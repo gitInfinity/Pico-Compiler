@@ -1,0 +1,59 @@
+PROGRAM comprehensive;
+VAR
+  counter : INTEGER;
+  accumulator : INTEGER;
+  multiplier : REAL;
+  isRunning : BOOLEAN;
+  shouldContinue : BOOLEAN;
+PROCEDURE initialize;
+BEGIN
+  counter := 0;
+  accumulator := 0;
+  multiplier := 1.0;
+  isRunning := TRUE;
+  shouldContinue := TRUE;
+END;
+PROCEDURE increment;
+BEGIN
+  counter := counter + 1;
+  accumulator := accumulator + counter;
+END;
+PROCEDURE scale;
+BEGIN
+  multiplier := multiplier * 1.5;
+  accumulator := accumulator * 2;
+END;
+PROCEDURE process;
+BEGIN
+  increment;
+  IF counter > 3 THEN
+    BEGIN
+      scale;
+      shouldContinue := accumulator < 50;
+    END;
+END;
+PROCEDURE check;
+BEGIN
+  IF counter >= 10 THEN
+    isRunning := FALSE;
+END;
+BEGIN
+  initialize;
+  WHILE isRunning DO
+    BEGIN
+      process;
+      check;
+      IF shouldContinue THEN
+        BEGIN
+          IF counter >= 2 THEN
+            WRITELN(counter);
+        END
+      ELSE
+        BEGIN
+          isRunning := FALSE;
+        END;
+    END;
+  WRITELN(accumulator);
+  WRITELN(multiplier);
+END.
+

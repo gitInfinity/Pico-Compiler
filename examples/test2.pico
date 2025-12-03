@@ -1,0 +1,15 @@
+PROGRAM test2;
+VAR
+  x : INTEGER;
+  y : REAL;
+  result : BOOLEAN;
+BEGIN
+  x := 5;
+  y := 3.14;
+  result := x > 3;
+  IF result THEN
+    WRITELN(y);
+  WHILE x > 0 DO
+    x := x - 1;
+END.
+

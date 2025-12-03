@@ -1,0 +1,40 @@
+PROGRAM nested_control;
+VAR
+  i : INTEGER;
+  j : INTEGER;
+  k : INTEGER;
+  condition1 : BOOLEAN;
+  condition2 : BOOLEAN;
+BEGIN
+  i := 0;
+  j := 0;
+  k := 0;
+  condition1 := TRUE;
+  condition2 := TRUE;
+  WHILE condition1 DO
+    BEGIN
+      i := i + 1;
+      IF i > 3 THEN
+        BEGIN
+          j := 0;
+          WHILE j < 3 DO
+            BEGIN
+              j := j + 1;
+              k := k + j;
+              IF k > 5 THEN
+                WRITELN(k);
+            END;
+          condition1 := FALSE;
+        END
+      ELSE
+        BEGIN
+          k := k + i;
+          condition2 := k < 10;
+        END;
+    END;
+  IF condition2 THEN
+    WRITELN(i);
+  WRITELN(j);
+  WRITELN(k);
+END.
+

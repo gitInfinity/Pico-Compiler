@@ -1,0 +1,20 @@
+PROGRAM test5;
+VAR
+  counter : INTEGER;
+  value : REAL;
+  done : BOOLEAN;
+BEGIN
+  counter := 0;
+  value := 0.0;
+  done := FALSE;
+  WHILE NOT done DO
+    BEGIN
+      counter := counter + 1;
+      value := value + 1.5;
+      IF counter >= 10 THEN
+        done := TRUE;
+    END;
+  WRITELN(counter);
+  WRITELN(value);
+END.
+

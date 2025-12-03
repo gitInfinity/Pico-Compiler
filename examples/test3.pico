@@ -1,0 +1,19 @@
+PROGRAM test3;
+VAR
+  a : INTEGER;
+  b : INTEGER;
+  sum : INTEGER;
+  isPositive : BOOLEAN;
+BEGIN
+  a := 10;
+  b := 20;
+  sum := a + b;
+  isPositive := sum > 0;
+  IF isPositive THEN
+    WRITELN(sum)
+  ELSE
+    WRITELN(0);
+  WHILE a < b DO
+    a := a + 1;
+END.
+

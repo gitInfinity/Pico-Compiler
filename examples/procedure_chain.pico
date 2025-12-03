@@ -1,0 +1,42 @@
+PROGRAM procedure_chain;
+VAR
+  step : INTEGER;
+  total : INTEGER;
+  active : BOOLEAN;
+PROCEDURE step1;
+BEGIN
+  step := 1;
+  total := total + step;
+END;
+PROCEDURE step2;
+BEGIN
+  step := 2;
+  total := total + step;
+  step1;
+END;
+PROCEDURE step3;
+BEGIN
+  step := 3;
+  total := total + step;
+  step2;
+END;
+PROCEDURE execute;
+BEGIN
+  step3;
+  IF total > 10 THEN
+    active := FALSE;
+END;
+BEGIN
+  step := 0;
+  total := 0;
+  active := TRUE;
+  WHILE active DO
+    BEGIN
+      execute;
+      WRITELN(total);
+      IF total >= 20 THEN
+        active := FALSE;
+    END;
+  WRITELN(step);
+END.
+

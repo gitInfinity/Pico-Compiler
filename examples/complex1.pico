@@ -1,0 +1,26 @@
+PROGRAM complex1;
+VAR
+  a : INTEGER;
+  b : INTEGER;
+  c : INTEGER;
+  result : BOOLEAN;
+BEGIN
+  a := 10;
+  b := 20;
+  c := 5;
+  result := (a + b) > c;
+  IF result THEN
+    BEGIN
+      a := a * 2;
+      b := b - c;
+      result := a <> b;
+    END;
+  WHILE a > 0 DO
+    BEGIN
+      a := a - 1;
+      IF a = 5 THEN
+        WRITELN(a);
+    END;
+  WRITELN(b);
+END.
+

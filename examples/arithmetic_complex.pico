@@ -1,0 +1,32 @@
+PROGRAM arithmetic_complex;
+VAR
+  a : INTEGER;
+  b : INTEGER;
+  c : INTEGER;
+  x : REAL;
+  y : REAL;
+  result : INTEGER;
+  realResult : REAL;
+BEGIN
+  a := 100;
+  b := 50;
+  c := 25;
+  x := 10.5;
+  y := 5.25;
+  result := (a + b) - c;
+  realResult := x * y;
+  IF result > 100 THEN
+    BEGIN
+      result := result / 2;
+      realResult := realResult + x;
+    END;
+  WHILE result > 0 DO
+    BEGIN
+      result := result - 10;
+      realResult := realResult - 1.0;
+      IF (result <= 50) AND (realResult > 20.0) THEN
+        WRITELN(result);
+    END;
+  WRITELN(realResult);
+END.
+

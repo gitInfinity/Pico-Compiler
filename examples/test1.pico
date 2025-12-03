@@ -1,0 +1,11 @@
+PROGRAM test1;
+VAR
+  counter : INTEGER;
+  flag : BOOLEAN;
+BEGIN
+  counter := 10;
+  flag := TRUE;
+  IF flag THEN
+    WRITELN(counter);
+END.
+

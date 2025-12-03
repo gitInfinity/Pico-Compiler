@@ -1,0 +1,31 @@
+PROGRAM complex2;
+VAR
+  x : REAL;
+  y : REAL;
+  z : REAL;
+  isPositive : BOOLEAN;
+  isLarge : BOOLEAN;
+BEGIN
+  x := 3.14;
+  y := 2.71;
+  z := 1.0;
+  isPositive := x > 0.0;
+  isLarge := (x + y) >= 5.0;
+  IF isPositive AND isLarge THEN
+    BEGIN
+      z := x * y;
+      WRITELN(z);
+    END
+  ELSE
+    BEGIN
+      z := x / y;
+      WRITELN(z);
+    END;
+  WHILE z > 1.0 DO
+    BEGIN
+      z := z / 2.0;
+      IF z < 2.0 THEN
+        WRITELN(z);
+    END;
+END.
+

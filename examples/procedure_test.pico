@@ -1,0 +1,22 @@
+PROGRAM procedure_test;
+VAR
+  x : INTEGER;
+  y : INTEGER;
+PROCEDURE increment;
+BEGIN
+  x := x + 1;
+END;
+BEGIN
+  x := 0;
+  y := 5;
+  increment;
+  IF x > 0 THEN
+    WRITELN(x);
+  WHILE y > 0 DO
+    BEGIN
+      increment;
+      y := y - 1;
+    END;
+  WRITELN(x);
+END.
+

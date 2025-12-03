@@ -1,0 +1,33 @@
+PROGRAM mixed_types;
+VAR
+  intVal : INTEGER;
+  realVal : REAL;
+  boolVal : BOOLEAN;
+  count : INTEGER;
+  threshold : REAL;
+BEGIN
+  intVal := 42;
+  realVal := 3.14159;
+  boolVal := TRUE;
+  count := 0;
+  threshold := 10.0;
+  IF boolVal AND (intVal > 0) THEN
+    BEGIN
+      realVal := realVal * 2.0;
+      intVal := intVal + 10;
+      boolVal := realVal > threshold;
+    END;
+  WHILE boolVal AND (count < 5) DO
+    BEGIN
+      count := count + 1;
+      intVal := intVal - 1;
+      realVal := realVal / 2.0;
+      IF (intVal <= 50) AND (realVal >= 1.0) THEN
+        WRITELN(count);
+      boolVal := count < 5;
+    END;
+  IF NOT boolVal THEN
+    WRITELN(intVal);
+  WRITELN(realVal);
+END.
+

@@ -1,0 +1,52 @@
+PROGRAM deep_nesting;
+VAR
+  level1 : INTEGER;
+  level2 : INTEGER;
+  level3 : INTEGER;
+  check1 : BOOLEAN;
+  check2 : BOOLEAN;
+  check3 : BOOLEAN;
+BEGIN
+  level1 := 0;
+  level2 := 0;
+  level3 := 0;
+  check1 := TRUE;
+  check2 := TRUE;
+  check3 := TRUE;
+  WHILE check1 DO
+    BEGIN
+      level1 := level1 + 1;
+      IF level1 <= 2 THEN
+        BEGIN
+          level2 := 0;
+          WHILE check2 AND (level2 < 2) DO
+            BEGIN
+              level2 := level2 + 1;
+              IF level2 = 1 THEN
+                BEGIN
+                  level3 := 0;
+                  WHILE level3 < 2 DO
+                    BEGIN
+                      level3 := level3 + 1;
+                      IF level3 = 1 THEN
+                        WRITELN(level1);
+                    END;
+                END
+              ELSE
+                BEGIN
+                  check3 := level2 >= 1;
+                  IF check3 THEN
+                    WRITELN(level2);
+                END;
+            END;
+        END
+      ELSE
+        BEGIN
+          check1 := FALSE;
+          WRITELN(level1);
+        END;
+    END;
+  WRITELN(level2);
+  WRITELN(level3);
+END.
+

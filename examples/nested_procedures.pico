@@ -1,0 +1,34 @@
+PROGRAM nested_procedures;
+VAR
+  counter : INTEGER;
+  value : INTEGER;
+  flag : BOOLEAN;
+PROCEDURE increment;
+BEGIN
+  counter := counter + 1;
+END;
+PROCEDURE decrement;
+BEGIN
+  counter := counter - 1;
+END;
+PROCEDURE process;
+BEGIN
+  increment;
+  IF counter > 5 THEN
+    decrement;
+  value := counter * 2;
+END;
+BEGIN
+  counter := 0;
+  value := 0;
+  flag := TRUE;
+  WHILE flag DO
+    BEGIN
+      process;
+      IF counter >= 10 THEN
+        flag := FALSE;
+      WRITELN(counter);
+    END;
+  WRITELN(value);
+END.
+

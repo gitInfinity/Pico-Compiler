@@ -1,0 +1,39 @@
+PROGRAM multi_procedure;
+VAR
+  num : INTEGER;
+  sum : INTEGER;
+  product : INTEGER;
+  done : BOOLEAN;
+PROCEDURE add;
+BEGIN
+  sum := sum + num;
+END;
+PROCEDURE multiply;
+BEGIN
+  product := product * num;
+END;
+PROCEDURE reset;
+BEGIN
+  num := 1;
+  sum := 0;
+  product := 1;
+END;
+PROCEDURE compute;
+BEGIN
+  add;
+  multiply;
+  num := num + 1;
+END;
+BEGIN
+  reset;
+  done := FALSE;
+  WHILE NOT done DO
+    BEGIN
+      compute;
+      IF num > 5 THEN
+        done := TRUE;
+      WRITELN(sum);
+    END;
+  WRITELN(product);
+END.
+
